@@ -582,7 +582,9 @@
                                 <span>QR Từ vựng</span>
                             </button>
                         </div>
-                        <div class="p-5 sm:p-6">
+                        <div class="p-5 sm:p-6 space-y-5">
+                            <div id="vocab-poster-cards" class="grid grid-cols-1 gap-2.5"></div>
+                            <div id="vocab-poster-notes" class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1"></div>
                             <div class="overflow-x-auto rounded-2xl border border-slate-200">
                                 <table class="w-full text-left border-collapse min-w-[640px]">
                                     <thead>
@@ -644,17 +646,52 @@
 
                         <div class="p-6">
                             <div class="w-full min-h-[420px] overflow-auto rounded-2xl border-2 border-dashed border-indigo-200 bg-slate-100/80 flex items-center justify-center relative p-4">
-                                <div id="mindmap-canvas-wrapper" class="transition-transform duration-200 ease-out origin-center w-full max-w-5xl">
-                                    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
-                                        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
-                                            <div class="inline-block px-5 py-2.5 rounded-2xl bg-gradient-to-r from-blue-900 to-teal-600 text-white font-extrabold text-sm sm:text-base shadow-md">
-                                                <i class="fa-solid fa-sitemap mr-2"></i>
-                                                <span id="mindmap-center-title">Lesson 1 — Bilingual Knowledge Map</span>
+                                <div id="mindmap-canvas-wrapper" class="transition-transform duration-200 ease-out origin-center w-full max-w-5xl space-y-6">
+                                    <!-- Sơ đồ 1: Bản Tiếng Việt (đồng bộ phong cách web_3.odt) -->
+                                    <div class="bg-gradient-to-br from-amber-50/70 via-white to-sky-50/70 rounded-2xl shadow-lg border-2 border-amber-300/80 p-5 sm:p-7">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                                            <span class="px-3 py-1 rounded-full bg-amber-500 text-white text-xs font-extrabold uppercase">Sơ đồ tư duy • Tiếng Việt</span>
+                                            <span class="text-xs text-slate-500 font-medium">Toán thật thú vị! • Cố gắng nhé!</span>
+                                        </div>
+                                        <div class="bg-orange-50 border-2 border-orange-300 rounded-2xl p-4 mb-5">
+                                            <div id="mindmap-vi-top-title" class="inline-block px-4 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-xs sm:text-sm mb-3 shadow">TRỌNG TÂM KIẾN THỨC</div>
+                                            <div id="mindmap-vi-top-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm"></div>
+                                        </div>
+                                        <div class="text-center my-4">
+                                            <div id="mindmap-vi-center" class="inline-block px-6 py-3.5 rounded-2xl bg-gradient-to-r from-purple-700 via-indigo-700 to-blue-800 text-white font-extrabold text-sm sm:text-base shadow-md">BÀI HỌC</div>
+                                        </div>
+                                        <div id="mindmap-vi-bottom-branches" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-5"></div>
+                                    </div>
+
+                                    <!-- Sơ đồ 2: Bản Tiếng Anh (đồng bộ phong cách web_3.odt + QR Lesson 1) -->
+                                    <div class="bg-gradient-to-br from-indigo-50/70 via-white to-emerald-50/70 rounded-2xl shadow-lg border-2 border-indigo-300/80 p-5 sm:p-7">
+                                        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+                                            <div class="flex flex-wrap items-center gap-2">
+                                                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold uppercase">Mindmap • English Version</span>
+                                                <span class="text-xs text-slate-500 font-medium">Math is fun! • Keep it up!</span>
                                             </div>
                                             <button id="mindmap-inline-qr-btn" onclick="openQrModal('Mindmap')" title="Phóng to mã QR" class="hidden flex-col items-center bg-white p-1.5 rounded-xl border border-indigo-200 shadow-sm hover:border-indigo-500 transition-all shrink-0">
-                                                <div id="lesson1-mindmap-qr-svg" class="w-16 h-16"></div>
+                                                <div id="lesson1-mindmap-qr-svg" class="w-16 h-16 sm:w-20 sm:h-20"></div>
                                                 <span class="text-[9px] font-bold text-indigo-700 mt-0.5">QR Lesson 1</span>
                                             </button>
+                                        </div>
+                                        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 mb-5">
+                                            <div id="mindmap-en-top-title" class="inline-block px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold text-xs sm:text-sm mb-3 shadow">CORE CONCEPT</div>
+                                            <div id="mindmap-en-top-cards" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm"></div>
+                                        </div>
+                                        <div class="text-center my-4">
+                                            <div id="mindmap-center-title" class="inline-block px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-900 via-indigo-800 to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-md">LESSON 1</div>
+                                        </div>
+                                        <div id="mindmap-en-bottom-branches" class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-5"></div>
+                                    </div>
+
+                                    <!-- Sơ đồ 3: Tóm tắt 3 nhánh cốt lõi -->
+                                    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 sm:p-8">
+                                        <div class="text-center mb-6">
+                                            <div class="inline-block px-5 py-2.5 rounded-2xl bg-gradient-to-r from-blue-900 to-teal-600 text-white font-extrabold text-sm sm:text-base shadow-md">
+                                                <i class="fa-solid fa-sitemap mr-2"></i>
+                                                <span id="mindmap-summary-title">Lesson 1 — Bilingual Knowledge Map</span>
+                                            </div>
                                         </div>
                                         <div id="mindmap-branches" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-left"></div>
                                         <p class="mt-6 text-center text-xs text-slate-400 bg-slate-50 py-2 px-3 rounded-lg border border-slate-100">
@@ -977,11 +1014,17 @@
                 videoWatchUrl: "https://www.youtube.com/watch?v=HMvbKIsFmb0",
                 videoLabel: "YouTube • Video Bài Giảng AI Lesson 1",
                 flashcards: [
-                    { en: "linear equation in two variables", phonetic: "/ˈlɪn.i.ər ɪˈkweɪ.ʒən ɪn tuː ˈveə.ri.ə.bəlz/", vi: "Phương trình bậc nhất hai ẩn • ax + by = c", example: "x + 3y = 2 is a linear equation in two variables." },
-                    { en: "system of linear equations", phonetic: "/ˈsɪs.təm əv ˈlɪn.i.ər ɪˈkweɪ.ʒənz/", vi: "Hệ hai phương trình bậc nhất hai ẩn", example: "A system of two linear equations consists of two equations in x and y." },
-                    { en: "ordered pair", phonetic: "/ˈɔː.dəd peər/", vi: "Cặp số sắp thứ tự • (x₀; y₀)", example: "The ordered pair (2; -1) is a solution of 4x + 3y = 5." },
-                    { en: "general solution", phonetic: "/ˈdʒen.ər.əl səˈluː.ʃən/", vi: "Nghiệm tổng quát • (x; (-a/b)x + c/b)", example: "(x; 2x - 1) for x ∈ ℝ is the general solution of 2x - y = 1." },
-                    { en: "infinitely many solutions", phonetic: "/ˈɪn.fɪ.nət.li ˈmen.i səˈluː.ʃənz/", vi: "Vô số nghiệm • ∞", example: "Any linear equation in two variables has infinitely many solutions." }
+                    { en: "linear equation in two variables", phonetic: "/ˈlɪn.i.ər ɪˈkweɪ.ʒən ɪn tuː ˈveə.ri.ə.bəlz/", vi: "Phương trình bậc nhất hai ẩn • ax + by = c", symbol: "ax + by = c", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "x + 3y = 2 is a linear equation in two variables." },
+                    { en: "system of linear equations", phonetic: "/ˈsɪs.təm əv ˈlɪn.i.ər ɪˈkweɪ.ʒənz/", vi: "Hệ hai phương trình bậc nhất hai ẩn", symbol: "{ ax + by = c }", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "A system of two linear equations consists of two equations in x and y." },
+                    { en: "ordered pair", phonetic: "/ˈɔː.dəd peər/", vi: "Cặp số sắp thứ tự • (x₀; y₀)", symbol: "(x₀; y₀)", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "The ordered pair (2; -1) is a solution of 4x + 3y = 5." },
+                    { en: "general solution", phonetic: "/ˈdʒen.ər.əl səˈluː.ʃən/", vi: "Nghiệm tổng quát • (x; (-a/b)x + c/b)", symbol: "(x; y)", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "(x; 2x - 1) for x ∈ ℝ is the general solution of 2x - y = 1." },
+                    { en: "infinitely many solutions", phonetic: "/ˈɪn.fɪ.nət.li ˈmen.i səˈluː.ʃənz/", vi: "Vô số nghiệm • ∞", symbol: "∞", badge: "bg-purple-600", rowBg: "bg-purple-50/70 border-purple-200", example: "Any linear equation in two variables has infinitely many solutions." },
+                    { en: "coordinate plane", phonetic: "/kəʊˈɔː.dɪ.nət pleɪn/", vi: "Mặt phẳng tọa độ Oxy", symbol: "Oxy", badge: "bg-emerald-600", rowBg: "bg-emerald-50/70 border-emerald-200", example: "Each linear equation is graphed on the coordinate plane." }
+                ],
+                vocabNotes: [
+                    { title: "Linear Equation (ax + by = c)", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["a ≠ 0 or b ≠ 0 (not both zero).", "Has infinitely many solutions (x, y).", "Graph is a straight line in Oxy."] },
+                    { title: "System of Equations", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["Consists of two linear equations.", "Common solution (x₀, y₀) satisfies both.", "Geometric view: intersection of two lines."] },
+                    { title: "Remember! (Số nghiệm)", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["One solution: intersecting lines (✕).", "No solution: parallel lines (∥).", "Infinitely many: coincident lines (≡)."] }
                 ],
                 expressions: [
                     "Identify the coefficients a, b and c of the linear equation in two variables.",
@@ -1012,10 +1055,16 @@
                 videoUrl: "https://sites.google.com/view/lesson2math/full-page-embed",
                 videoLabel: "lesson2math (Full Page Embed)",
                 flashcards: [
-                    { en: "substitution method", phonetic: "/ˌsʌb.stɪˈtʃuː.ʃən ˈmeθ.əd/", vi: "Phương pháp thế", example: "To solve by the substitution method, we express y in terms of x." },
-                    { en: "elimination method", phonetic: "/iˌlɪm.ɪˈneɪ.ʃən ˈmeθ.əd/", vi: "Phương pháp cộng đại số", example: "To solve by the elimination method, we add or subtract the equations." },
-                    { en: "unique solution", phonetic: "/juːˈniːk səˈluː.ʃən/", vi: "Nghiệm duy nhất", example: "Hence, the system has a unique solution (x, y) = (3, 1)." },
-                    { en: "no solution", phonetic: "/nəʊ səˈluː.ʃən/", vi: "Vô nghiệm", example: "If two lines are parallel, the system has no solution." }
+                    { en: "substitution method", phonetic: "/ˌsʌb.stɪˈtʃuː.ʃən ˈmeθ.əd/", vi: "Phương pháp thế", symbol: "x = y + 2", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "To solve by the substitution method, we express y in terms of x." },
+                    { en: "elimination method", phonetic: "/iˌlɪm.ɪˈneɪ.ʃən ˈmeθ.əd/", vi: "Phương pháp cộng đại số", symbol: "± eqs", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "To solve by the elimination method, we add or subtract the equations." },
+                    { en: "unique solution", phonetic: "/juːˈniːk səˈluː.ʃən/", vi: "Nghiệm duy nhất", symbol: "(x₀; y₀)", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Hence, the system has a unique solution (x, y) = (3, 1)." },
+                    { en: "no solution", phonetic: "/nəʊ səˈluː.ʃən/", vi: "Vô nghiệm", symbol: "∅", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "If two lines are parallel, the system has no solution." },
+                    { en: "equivalent system", phonetic: "/ɪˈkwɪv.ə.lənt ˈsɪs.təm/", vi: "Hệ phương trình tương đương", symbol: "⇔", badge: "bg-indigo-600", rowBg: "bg-indigo-50/70 border-indigo-200", example: "Equivalent systems have the exact same solution set." }
+                ],
+                vocabNotes: [
+                    { title: "Substitution Method (Thế)", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["Express one variable in terms of the other.", "Substitute into the second equation.", "Solve and substitute back."] },
+                    { title: "Elimination Method (Cộng đại số)", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["Match or oppose coefficients if needed.", "Add or subtract equations to eliminate one variable.", "Conclude the ordered pair (x, y)."] },
+                    { title: "Remember! (Số nghiệm)", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["Unique solution: lines intersect.", "No solution: lines are parallel.", "Infinitely many: lines coincide."] }
                 ],
                 expressions: [
                     "Solve the system of equations by the substitution / elimination method.",
@@ -1045,10 +1094,16 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 3: Solving Word Problems Using Systems of Equations.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "variable / unknown", phonetic: "/ˈveə.ri.ə.bəl/ • /ʌnˈnəʊn/", vi: "Biến số / Ẩn số", example: "Let x and y be the unknowns representing the two numbers." },
-                    { en: "condition", phonetic: "/kənˈdɪʃ.ən/", vi: "Điều kiện của ẩn", example: "The condition for the variables is x > y > 0." },
-                    { en: "set up a system of equations", phonetic: "/set ʌp ə ˈsɪs.təm əv ɪˈkweɪ.ʒənz/", vi: "Lập hệ phương trình", example: "We use the given information to set up a system of equations." },
-                    { en: "satisfy the conditions", phonetic: "/ˈsæt.ɪs.faɪ ðə kənˈdɪʃ.ənz/", vi: "Thỏa mãn điều kiện", example: "The values of x and y satisfy the conditions." }
+                    { en: "variable / unknown", phonetic: "/ˈveə.ri.ə.bəl/ • /ʌnˈnəʊn/", vi: "Biến số / Ẩn số", symbol: "x, y", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "Let x and y be the unknowns representing the two numbers." },
+                    { en: "condition", phonetic: "/kənˈdɪʃ.ən/", vi: "Điều kiện của ẩn", symbol: "x > 0", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "The condition for the variables is x > y > 0." },
+                    { en: "set up a system of equations", phonetic: "/set ʌp ə ˈsɪs.təm əv ɪˈkweɪ.ʒənz/", vi: "Lập hệ phương trình", symbol: "{ eq1 ; eq2 }", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "We use the given information to set up a system of equations." },
+                    { en: "satisfy the conditions", phonetic: "/ˈsæt.ɪs.faɪ ðə kənˈdɪʃ.ənz/", vi: "Thỏa mãn điều kiện", symbol: "✓ cond", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "The values of x and y satisfy the conditions." },
+                    { en: "motion / work rate", phonetic: "/ˈməʊ.ʃən/ • /wɜːk reɪt/", vi: "Chuyển động / Năng suất", symbol: "s = v·t", badge: "bg-teal-600", rowBg: "bg-teal-50/70 border-teal-200", example: "Distance equals speed times time." }
+                ],
+                vocabNotes: [
+                    { title: "Step 1: Set Up System", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["Define unknowns x, y and units.", "State domain conditions.", "Translate sentences into two equations."] },
+                    { title: "Step 2: Solve System", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["Use substitution or elimination.", "Check arithmetic carefully.", "Compute requested quantities."] },
+                    { title: "Step 3: Verify & Conclude", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["Check conditions (x > 0, integer...).", "Keep consistent units.", "Answer in a full sentence."] }
                 ],
                 expressions: [
                     "What are the unknowns in this problem?",
@@ -1078,10 +1133,16 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 4: Equations Reducible to Linear Equations in One Variable.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "product equation", phonetic: "/ˈprɒd.ʌkt ɪˈkweɪ.ʒən/", vi: "Phương trình tích • (ax + b)(cx + d) = 0", example: "(x + 1)(2x - 1) = 0 is a product equation." },
-                    { en: "factor / factorize", phonetic: "/ˈfæk.tər/ • /ˈfæk.tə.raɪz/", vi: "Nhân tử / Phân tích thành nhân tử", example: "We factorize the expression into a product of linear factors." },
-                    { en: "denominator", phonetic: "/dɪˈnɒm.ɪ.neɪ.tər/", vi: "Mẫu số / Mẫu thức", example: "An equation with variables in the denominator requires conditions." },
-                    { en: "restriction / condition", phonetic: "/rɪˈstrɪk.ʃən/", vi: "Điều kiện xác định (ĐKXĐ)", example: "The restriction for 1/(x - 1) is x ≠ 1." }
+                    { en: "product equation", phonetic: "/ˈprɒd.ʌkt ɪˈkweɪ.ʒən/", vi: "Phương trình tích • (ax + b)(cx + d) = 0", symbol: "A·B = 0", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "(x + 1)(2x - 1) = 0 is a product equation." },
+                    { en: "factor / factorize", phonetic: "/ˈfæk.tər/ • /ˈfæk.tə.raɪz/", vi: "Nhân tử / Phân tích thành nhân tử", symbol: "a² - b²", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "We factorize the expression into a product of linear factors." },
+                    { en: "denominator", phonetic: "/dɪˈnɒm.ɪ.neɪ.tər/", vi: "Mẫu số / Mẫu thức", symbol: "1 / x", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "An equation with variables in the denominator requires conditions." },
+                    { en: "restriction / condition", phonetic: "/rɪˈstrɪk.ʃən/", vi: "Điều kiện xác định (ĐKXĐ)", symbol: "x ≠ a", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "The restriction for 1/(x - 1) is x ≠ 1." },
+                    { en: "extraneous solution", phonetic: "/ɪkˈstreɪ.ni.əs səˈluː.ʃən/", vi: "Nghiệm ngoại lai", symbol: "✕ reject", badge: "bg-purple-600", rowBg: "bg-purple-50/70 border-purple-200", example: "Reject any value that makes a denominator equal to zero." }
+                ],
+                vocabNotes: [
+                    { title: "Product Equation", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["Factor into (ax + b)(cx + d) = 0.", "Set each factor equal to 0.", "Solve each linear equation."] },
+                    { title: "Rational Equation", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["Find restrictions (denominators ≠ 0).", "Clear denominators using LCD.", "Solve and check restrictions."] },
+                    { title: "Remember!", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["Always state ĐKXĐ first.", "Reject extraneous roots.", "Conclude valid solution set."] }
                 ],
                 expressions: [
                     "To solve (ax + b)(cx + d) = 0, we solve two equations: ax + b = 0 or cx + d = 0.",
@@ -1111,10 +1172,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 5: Inequalities and Their Properties.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "inequality", phonetic: "/ˌɪn.ɪˈkwɒl.ə.ti/", vi: "Bất đẳng thức (a < b, a > b, a ≤ b, a ≥ b)", example: "a ≤ b means a is less than or equal to b." },
-                    { en: "transitive property", phonetic: "/ˈtræn.sə.tɪv ˈprɒp.ə.ti/", vi: "Tính chất bắc cầu (a < b và b < c ⇒ a < c)", example: "By the transitive property, if a < b and b < c then a < c." },
-                    { en: "same direction / same sense", phonetic: "/seɪm daɪˈrek.ʃən/", vi: "Cùng chiều (hai bất đẳng thức cùng chiều)", example: "Adding the same number to both sides gives an inequality in the same direction." },
-                    { en: "reverse the inequality sign", phonetic: "/rɪˈvɜːs ðə ˌɪn.ɪˈkwɒl.ə.ti saɪn/", vi: "Đổi chiều bất đẳng thức (khi nhân với số âm)", example: "When multiplying both sides by a negative number, reverse the inequality sign." }
+                    { en: "inequality", phonetic: "/ˌɪn.ɪˈkwɒl.ə.ti/", vi: "Bất đẳng thức (a < b, a > b, a ≤ b, a ≥ b)", symbol: "<, >, ≤, ≥", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "a ≤ b means a is less than or equal to b." },
+                    { en: "transitive property", phonetic: "/ˈtræn.sə.tɪv ˈprɒp.ə.ti/", vi: "Tính chất bắc cầu (a < b và b < c ⇒ a < c)", symbol: "a<b<c", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "By the transitive property, if a < b and b < c then a < c." },
+                    { en: "same direction / same sense", phonetic: "/seɪm daɪˈrek.ʃən/", vi: "Cùng chiều (hai bất đẳng thức cùng chiều)", symbol: "a+c<b+c", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Adding the same number to both sides gives an inequality in the same direction." },
+                    { en: "reverse the inequality sign", phonetic: "/rɪˈvɜːs ðə ˌɪn.ɪˈkwɒl.ə.ti saɪn/", vi: "Đổi chiều bất đẳng thức (khi nhân với số âm)", symbol: "c<0 ⇒ >", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "When multiplying both sides by a negative number, reverse the inequality sign." }
+                ],
+                vocabNotes: [
+                    { title: "Addition Property", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["a < b ⇒ a + c < b + c.", "Same direction is preserved.", "Works for subtraction too."] },
+                    { title: "Multiplication Property", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["c > 0: keep sign (ac < bc).", "c < 0: REVERSE sign (ac > bc).", "Check sign of multiplier."] },
+                    { title: "Remember!", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["a ≥ b means a > b or a = b.", "Transitive: a < b, b < c ⇒ a < c.", "Watch negative factors."] }
                 ],
                 expressions: [
                     "a is strictly less than b (a < b) / a is greater than or equal to b (a ≥ b).",
@@ -1144,10 +1210,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 6: Linear Inequalities in One Variable.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "linear inequality in one variable", phonetic: "/ˈlɪn.i.ər ˌɪn.ɪˈkwɒl.ə.ti/", vi: "Bất phương trình bậc nhất một ẩn (ax + b < 0, a ≠ 0)", example: "2x + 3 > 0 is a linear inequality in one variable." },
-                    { en: "solution of an inequality", phonetic: "/səˈluː.ʃən əv ən ˌɪn.ɪˈkwɒl.ə.ti/", vi: "Nghiệm của bất phương trình", example: "x = 2 is a solution of 3x - 1 > 0 because 5 > 0 is true." },
-                    { en: "transpose / move terms", phonetic: "/trænˈspəʊz/", vi: "Chuyển vế và đổi dấu hạng tử", example: "Transpose +5 to the right-hand side and change its sign to -5." },
-                    { en: "number line", phonetic: "/ˈnʌm.bər laɪn/", vi: "Trục số (biểu diễn tập nghiệm)", example: "We represent the solutions x ≥ 3 on a number line." }
+                    { en: "linear inequality in one variable", phonetic: "/ˈlɪn.i.ər ˌɪn.ɪˈkwɒl.ə.ti/", vi: "Bất phương trình bậc nhất một ẩn (ax + b < 0, a ≠ 0)", symbol: "ax+b<0", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "2x + 3 > 0 is a linear inequality in one variable." },
+                    { en: "solution of an inequality", phonetic: "/səˈluː.ʃən əv ən ˌɪn.ɪˈkwɒl.ə.ti/", vi: "Nghiệm của bất phương trình", symbol: "x = x₀", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "x = 2 is a solution of 3x - 1 > 0 because 5 > 0 is true." },
+                    { en: "transpose / move terms", phonetic: "/trænˈspəʊz/", vi: "Chuyển vế và đổi dấu hạng tử", symbol: "+ ↔ -", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Transpose +5 to the right-hand side and change its sign to -5." },
+                    { en: "number line", phonetic: "/ˈnʌm.bər laɪn/", vi: "Trục số (biểu diễn tập nghiệm)", symbol: "( ) [ ]", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "We represent the solutions x ≥ 3 on a number line." }
+                ],
+                vocabNotes: [
+                    { title: "How to Solve", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["Transpose terms & change signs.", "Simplify to ax < -b.", "Divide by a (reverse if a < 0)."] },
+                    { title: "Golden Rule", color: "bg-amber-50/80 border-amber-300 text-amber-950", points: ["Multiplying/dividing by negative.", "ALWAYS reverse inequality sign.", "Ex: -2x > 4 ⇒ x < -2."] },
+                    { title: "Number Line", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["( ) or open circle for <, >.", "[ ] or closed circle for ≤, ≥.", "Cross out excluded region."] }
                 ],
                 expressions: [
                     "Solve the linear inequality and represent its solutions on a number line.",
@@ -1177,12 +1248,17 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 7: Square Roots and Square Root Expressions.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "square root", phonetic: "/skweər ruːt/", vi: "căn bậc hai", example: "The number 9 has two square roots: 3 and -3." },
-                    { en: "principal square root", phonetic: "/ˈprɪn.sə.pəl skweər ruːt/", vi: "căn bậc hai số học", example: "√9 = 3 is the principal square root of 9." },
-                    { en: "square root expression", phonetic: "/skweər ruːt ɪkˈspreʃ.ən/", vi: "căn thức bậc hai", example: "√(2x - 1) is a square root expression." },
-                    { en: "radicand", phonetic: "/ˈræd.ɪ.kænd/", vi: "biểu thức dưới dấu căn", example: "In √A, A is called the radicand." },
-                    { en: "defined condition", phonetic: "/dɪˈfaɪnd kənˈdɪʃ.ən/", vi: "điều kiện xác định", example: "√A is defined when the radicand A ≥ 0." },
-                    { en: "absolute value", phonetic: "/ˈæb.sə.luːt ˈvæl.juː/", vi: "giá trị tuyệt đối", example: "|A| = A if A ≥ 0, and |A| = -A if A < 0." }
+                    { en: "square root", phonetic: "/skweər ruːt/", vi: "căn bậc hai", symbol: "±√a", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "The number 9 has two square roots: 3 and -3." },
+                    { en: "principal square root", phonetic: "/ˈprɪn.sə.pəl skweər ruːt/", vi: "căn bậc hai số học", symbol: "√a", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "√9 = 3 is the principal square root of 9." },
+                    { en: "square root expression", phonetic: "/skweər ruːt ɪkˈspreʃ.ən/", vi: "căn thức bậc hai", symbol: "√A", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "√(2x - 1) is a square root expression." },
+                    { en: "radicand", phonetic: "/ˈræd.ɪ.kænd/", vi: "biểu thức dưới dấu căn", symbol: "A ≥ 0", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "In √A, A is called the radicand." },
+                    { en: "defined condition", phonetic: "/dɪˈfaɪnd kənˈdɪʃ.ən/", vi: "điều kiện xác định", symbol: "A ≥ 0", badge: "bg-teal-600", rowBg: "bg-teal-50/70 border-teal-200", example: "√A is defined when the radicand A ≥ 0." },
+                    { en: "absolute value", phonetic: "/ˈæb.sə.luːt ˈvæl.juː/", vi: "giá trị tuyệt đối", symbol: "|A|", badge: "bg-purple-600", rowBg: "bg-purple-50/70 border-purple-200", example: "|A| = A if A ≥ 0, and |A| = -A if A < 0." }
+                ],
+                vocabNotes: [
+                    { title: "Square Root Property", color: "bg-amber-50/90 border-amber-300 text-slate-900", points: ["a > 0: two roots √a and -√a.", "a = 0: √0 = 0.", "a < 0: no square root."] },
+                    { title: "Expression √A", color: "bg-orange-50/90 border-orange-300 text-slate-900", points: ["Defined condition: A ≥ 0.", "For A ≥ 0: (√A)² = A.", "Check domain before solving."] },
+                    { title: "Core Identity", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["√(A²) = |A|.", "= A if A ≥ 0.", "= -A if A < 0."] }
                 ],
                 expressions: [
                     "Find the square roots and the principal square root of a non-negative number.",
@@ -1212,10 +1288,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 8: Cube Roots and Cube Root Expressions.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "cube root", phonetic: "/kjuːb ruːt/", vi: "căn bậc ba", example: "The cube root of 27 is 3 because 3³ = 27." },
-                    { en: "cube root expression", phonetic: "/kjuːb ruːt ɪkˈspreʃ.ən/", vi: "căn thức bậc ba", example: "∛(2x - 1) is a cube root expression." },
-                    { en: "unique", phonetic: "/juːˈniːk/", vi: "duy nhất", example: "Every real number has a unique cube root." },
-                    { en: "real number", phonetic: "/ˈrɪəl ˈnʌm.bər/", vi: "số thực", example: "Cube root is defined for every real number a." }
+                    { en: "cube root", phonetic: "/kjuːb ruːt/", vi: "căn bậc ba", symbol: "∛a", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "The cube root of 27 is 3 because 3³ = 27." },
+                    { en: "cube root expression", phonetic: "/kjuːb ruːt ɪkˈspreʃ.ən/", vi: "căn thức bậc ba", symbol: "∛A", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "∛(2x - 1) is a cube root expression." },
+                    { en: "unique", phonetic: "/juːˈniːk/", vi: "duy nhất", symbol: "1 root", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Every real number has a unique cube root." },
+                    { en: "real number", phonetic: "/ˈrɪəl ˈnʌm.bər/", vi: "số thực", symbol: "a ∈ ℝ", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "Cube root is defined for every real number a." }
+                ],
+                vocabNotes: [
+                    { title: "Cube Root Property", color: "bg-amber-50/90 border-amber-300 text-slate-900", points: ["Every real number has 1 cube root.", "∛(a³) = a.", "Negative numbers have negative roots."] },
+                    { title: "Expression ∛A", color: "bg-orange-50/90 border-orange-300 text-slate-900", points: ["Defined for all A ∈ ℝ.", "No condition needed.", "(∛A)³ = A."] },
+                    { title: "Key Comparison", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["a < b ⇔ ∛a < ∛b.", "∛8 = 2, ∛(-8) = -2.", "∛27 = 3."] }
                 ],
                 expressions: [
                     "Every real number a has a unique cube root, denoted by ∛a.",
@@ -1245,10 +1326,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 9: Simplifying Expressions Containing Square Roots.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "take a factor out of the root", phonetic: "/teɪk ə ˈfæktər aʊt əv ðə ruːt/", vi: "đưa thừa số ra ngoài dấu căn", example: "Take a factor out of the root: √45 = √(3² · 5) = 3√5." },
-                    { en: "rationalise the denominator", phonetic: "/ˈræʃənəlaɪz ðə dɪˈnɒmɪneɪtə(r)/", vi: "trục căn thức ở mẫu", example: "Multiply numerator and denominator by √B." },
-                    { en: "conjugate expression", phonetic: "/ˈkɒndʒəɡət ɪkˈspreʃn/", vi: "biểu thức liên hợp", example: "√A + √B is the conjugate expression of √A - √B." },
-                    { en: "simplify", phonetic: "/ˈsɪmplɪfaɪ/", vi: "rút gọn", example: "Simplify: 2√3 - √75 = 2√3 - 5√3 = -3√3." }
+                    { en: "take a factor out of the root", phonetic: "/teɪk ə ˈfæktər aʊt əv ðə ruːt/", vi: "đưa thừa số ra ngoài dấu căn", symbol: "|a|√b", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "Take a factor out of the root: √45 = √(3² · 5) = 3√5." },
+                    { en: "rationalise the denominator", phonetic: "/ˈræʃənəlaɪz ðə dɪˈnɒmɪneɪtə(r)/", vi: "trục căn thức ở mẫu", symbol: "A/√B", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "Multiply numerator and denominator by √B." },
+                    { en: "conjugate expression", phonetic: "/ˈkɒndʒəɡət ɪkˈspreʃn/", vi: "biểu thức liên hợp", symbol: "√A ± √B", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "√A + √B is the conjugate expression of √A - √B." },
+                    { en: "simplify", phonetic: "/ˈsɪmplɪfaɪ/", vi: "rút gọn", symbol: "2√3", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "Simplify: 2√3 - √75 = 2√3 - 5√3 = -3√3." }
+                ],
+                vocabNotes: [
+                    { title: "Factors Out / In", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["√(a²b) = |a|√b (b ≥ 0).", "a ≥ 0: a√b = √(a²b).", "a < 0: a√b = -√(a²b)."] },
+                    { title: "Rationalising", color: "bg-sky-50/90 border-sky-300 text-slate-900", points: ["A/√B = (A√B)/B (B > 0).", "Multiply by conjugate pair.", "Clear fractions inside root."] },
+                    { title: "Conjugate Pairs", color: "bg-orange-50/90 border-orange-300 text-slate-900", points: ["(√A - √B)(√A + √B) = A - B.", "Requires A, B ≥ 0, A ≠ B.", "Combine like radicals."] }
                 ],
                 expressions: [
                     "Take a factor out of / into the root sign using √(a²b) = |a|√b (b ≥ 0).",
@@ -1278,10 +1364,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 10: Cube Roots and Cube Root Expressions.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "index of the root", phonetic: "/ˈɪn.deks əv ðə ruːt/", vi: "chỉ số của căn", example: "In ∛a, 3 is the index of the root." },
-                    { en: "cube of a sum", phonetic: "/kjuːb əv ə sʌm/", vi: "lập phương của một tổng", example: "(a + b)³ = a³ + 3a²b + 3ab² + b³." },
-                    { en: "unit cube", phonetic: "/ˈjuː.nɪt kjuːb/", vi: "khối lập phương đơn vị", example: "A unit cube has side length 1 and volume 1." },
-                    { en: "non-terminating decimal", phonetic: "/nɒn ˈtɜː.mɪ.neɪ.tɪŋ ˈdes.ɪ.məl/", vi: "số thập phân vô hạn", example: "∛2 is a non-terminating decimal." }
+                    { en: "index of the root", phonetic: "/ˈɪn.deks əv ðə ruːt/", vi: "chỉ số của căn", symbol: "∛", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "In ∛a, 3 is the index of the root." },
+                    { en: "cube of a sum", phonetic: "/kjuːb əv ə sʌm/", vi: "lập phương của một tổng", symbol: "(a+b)³", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "(a + b)³ = a³ + 3a²b + 3ab² + b³." },
+                    { en: "unit cube", phonetic: "/ˈjuː.nɪt kjuːb/", vi: "khối lập phương đơn vị", symbol: "V = 1", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "A unit cube has side length 1 and volume 1." },
+                    { en: "non-terminating decimal", phonetic: "/nɒn ˈtɜː.mɪ.neɪ.tɪŋ ˈdes.ɪ.məl/", vi: "số thập phân vô hạn", symbol: "∛2", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "∛2 is a non-terminating decimal." }
+                ],
+                vocabNotes: [
+                    { title: "Cube Root Property", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["a > 0 ⇒ ∛a > 0.", "a < 0 ⇒ ∛a < 0.", "∛0 = 0."] },
+                    { title: "Identity", color: "bg-orange-50/90 border-orange-300 text-slate-900", points: ["∛(A³) = (∛A)³ = A.", "No absolute value needed.", "Defined for all A."] },
+                    { title: "Cube Identities", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["(a + b)³ = a³ + 3a²b + 3ab² + b³.", "∛64 = 4, ∛(-27) = -3.", "Factor radicand into cubes."] }
                 ],
                 expressions: [
                     "The cube root of a real number a is a real number x such that x³ = a, denoted by ∛a.",
@@ -1311,11 +1402,16 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 11: Trigonometric Ratios of Acute Angles.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "right triangle", phonetic: "/raɪt ˈtraɪæŋɡl/", vi: "tam giác vuông", example: "In a right triangle, one angle measures 90°." },
-                    { en: "hypotenuse", phonetic: "/haɪˈpɒtənjuːz/", vi: "cạnh huyền", example: "The hypotenuse is the side opposite the right angle." },
-                    { en: "opposite side", phonetic: "/ˈɒpəzɪt saɪd/", vi: "cạnh đối", example: "sin α = opposite / hypotenuse." },
-                    { en: "adjacent side", phonetic: "/əˈdʒeɪsnt saɪd/", vi: "cạnh kề", example: "cos α = adjacent / hypotenuse." },
-                    { en: "complementary angles", phonetic: "/ˌkɒmplɪˈmentri ˈæŋɡlz/", vi: "hai góc phụ nhau", example: "If α + β = 90°, then sin α = cos β." }
+                    { en: "right triangle", phonetic: "/raɪt ˈtraɪæŋɡl/", vi: "tam giác vuông", symbol: "90°", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "In a right triangle, one angle measures 90°." },
+                    { en: "hypotenuse", phonetic: "/haɪˈpɒtənjuːz/", vi: "cạnh huyền", symbol: "hyp", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "The hypotenuse is the side opposite the right angle." },
+                    { en: "opposite side", phonetic: "/ˈɒpəzɪt saɪd/", vi: "cạnh đối", symbol: "sin = opp/hyp", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "sin α = opposite / hypotenuse." },
+                    { en: "adjacent side", phonetic: "/əˈdʒeɪsnt saɪd/", vi: "cạnh kề", symbol: "cos = adj/hyp", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "cos α = adjacent / hypotenuse." },
+                    { en: "complementary angles", phonetic: "/ˌkɒmplɪˈmentri ˈæŋɡlz/", vi: "hai góc phụ nhau", symbol: "α+β=90°", badge: "bg-teal-600", rowBg: "bg-teal-50/70 border-teal-200", example: "If α + β = 90°, then sin α = cos β." }
+                ],
+                vocabNotes: [
+                    { title: "Definitions", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["sin α = opp / hyp; cos α = adj / hyp.", "tan α = opp / adj; cot α = adj / opp.", "0 < sin α, cos α < 1."] },
+                    { title: "Complementary", color: "bg-orange-50/90 border-orange-300 text-slate-900", points: ["If α + β = 90°:", "sin α = cos β, tan α = cot β.", "cos α = sin β, cot α = tan β."] },
+                    { title: "Special Angles", color: "bg-sky-50/90 border-sky-300 text-slate-900", points: ["30°: sin=1/2, cos=√3/2.", "45°: sin=cos=√2/2, tan=1.", "60°: sin=√3/2, cos=1/2."] }
                 ],
                 expressions: [
                     "For an acute angle α in a right triangle: sin α = opposite / hypotenuse.",
@@ -1345,10 +1441,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 12: Relationships Between Sides and Angles in a Right Triangle.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "solve a right triangle", phonetic: "/sɒlv ə raɪt ˈtraɪæŋɡl/", vi: "giải tam giác vuông", example: "Solving a right triangle means finding all unknown sides and angles." },
-                    { en: "angle of elevation", phonetic: "/ˈæŋɡl əv ˌelɪˈveɪʃn/", vi: "góc nâng", example: "The angle of elevation is measured upward from the horizontal." },
-                    { en: "angle of depression", phonetic: "/ˈæŋɡl əv dɪˈpreʃn/", vi: "góc hạ", example: "The angle of depression is measured downward from the horizontal." },
-                    { en: "leg", phonetic: "/leɡ/", vi: "cạnh góc vuông", example: "b = a · sin B = a · cos C." }
+                    { en: "solve a right triangle", phonetic: "/sɒlv ə raɪt ˈtraɪæŋɡl/", vi: "giải tam giác vuông", symbol: "sides & ∠", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "Solving a right triangle means finding all unknown sides and angles." },
+                    { en: "angle of elevation", phonetic: "/ˈæŋɡl əv ˌelɪˈveɪʃn/", vi: "góc nâng", symbol: "↑ ∠", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "The angle of elevation is measured upward from the horizontal." },
+                    { en: "angle of depression", phonetic: "/ˈæŋɡl əv dɪˈpreʃn/", vi: "góc hạ", symbol: "↓ ∠", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "The angle of depression is measured downward from the horizontal." },
+                    { en: "leg", phonetic: "/leɡ/", vi: "cạnh góc vuông", symbol: "b = a·sin B", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "b = a · sin B = a · cos C." }
+                ],
+                vocabNotes: [
+                    { title: "Side & Hypotenuse", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["b = a · sin B = a · cos C.", "c = a · sin C = a · cos B.", "Leg = Hyp × sin(opp)."] },
+                    { title: "Between Two Legs", color: "bg-sky-50/90 border-sky-300 text-slate-900", points: ["b = c · tan B = c · cot C.", "c = b · tan C = b · cot B.", "Leg = Leg × tan(opp)."] },
+                    { title: "Real-Life Angles", color: "bg-orange-50/90 border-orange-300 text-slate-900", points: ["Elevation: upward from horizontal.", "Depression: downward from horizontal.", "Find all unknown parts."] }
                 ],
                 expressions: [
                     "Each leg equals the hypotenuse times sine of the opposite angle (or cosine of the adjacent angle).",
@@ -1378,11 +1479,16 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 13: Circles and Symmetry.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "circle", phonetic: "/ˈsɜː.kəl/", vi: "đường tròn", example: "The circle with centre O and radius R is denoted by (O; R)." },
-                    { en: "radius", phonetic: "/ˈreɪ.di.əs/", vi: "bán kính", example: "Every point on the circle is at distance R from O." },
-                    { en: "diameter", phonetic: "/daɪˈæm.ɪ.tər/", vi: "đường kính", example: "d = 2R." },
-                    { en: "axis of symmetry", phonetic: "/ˈæk.sɪs əv ˈsɪm.ə.tri/", vi: "trục đối xứng", example: "Any line passing through centre O is an axis of symmetry." },
-                    { en: "centre of symmetry", phonetic: "/ˈsen.tər əv ˈsɪm.ə.tri/", vi: "tâm đối xứng", example: "The centre O is the unique centre of symmetry." }
+                    { en: "circle", phonetic: "/ˈsɜː.kəl/", vi: "đường tròn", symbol: "(O; R)", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "The circle with centre O and radius R is denoted by (O; R)." },
+                    { en: "radius", phonetic: "/ˈreɪ.di.əs/", vi: "bán kính", symbol: "R", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "Every point on the circle is at distance R from O." },
+                    { en: "diameter", phonetic: "/daɪˈæm.ɪ.tər/", vi: "đường kính", symbol: "d = 2R", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "d = 2R." },
+                    { en: "axis of symmetry", phonetic: "/ˈæk.sɪs əv ˈsɪm.ə.tri/", vi: "trục đối xứng", symbol: "∞ axes", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "Any line passing through centre O is an axis of symmetry." },
+                    { en: "centre of symmetry", phonetic: "/ˈsen.tər əv ˈsɪm.ə.tri/", vi: "tâm đối xứng", symbol: "O (1)", badge: "bg-purple-600", rowBg: "bg-purple-50/70 border-purple-200", example: "The centre O is the unique centre of symmetry." }
+                ],
+                vocabNotes: [
+                    { title: "Circle (O; R)", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["Points at distance R from O.", "Diameter = 2R.", "OM < R inside, = R on, > R outside."] },
+                    { title: "Symmetry", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["Line symmetry: any line through O.", "Point symmetry: unique centre O.", "Invariant under 180° rotation."] },
+                    { title: "Remember!", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["Infinitely many axes of symmetry.", "Only ONE centre of symmetry.", "Compare OM with R."] }
                 ],
                 expressions: [
                     "A circle (O; R) is the set of all points at distance R from centre O.",
@@ -1412,10 +1518,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 14: Central Angles, Arcs and Chords.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "central angle", phonetic: "/ˈsen.trəl ˈæŋ.ɡəl/", vi: "góc ở tâm", example: "∠AOB is a central angle whose vertex is O." },
-                    { en: "minor arc", phonetic: "/ˈmaɪ.nər ɑːk/", vi: "cung nhỏ", example: "The measure of a minor arc is less than 180°." },
-                    { en: "major arc", phonetic: "/ˈmeɪ.dʒər ɑːk/", vi: "cung lớn", example: "Major arc = 360° - minor arc." },
-                    { en: "chord", phonetic: "/kɔːd/", vi: "dây cung", example: "In a circle, the diameter is the longest chord." }
+                    { en: "central angle", phonetic: "/ˈsen.trəl ˈæŋ.ɡəl/", vi: "góc ở tâm", symbol: "∠AOB", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "∠AOB is a central angle whose vertex is O." },
+                    { en: "minor arc", phonetic: "/ˈmaɪ.nər ɑːk/", vi: "cung nhỏ", symbol: "< 180°", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "The measure of a minor arc is less than 180°." },
+                    { en: "major arc", phonetic: "/ˈmeɪ.dʒər ɑːk/", vi: "cung lớn", symbol: "360° - n°", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Major arc = 360° - minor arc." },
+                    { en: "chord", phonetic: "/kɔːd/", vi: "dây cung", symbol: "≤ 2R", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "In a circle, the diameter is the longest chord." }
+                ],
+                vocabNotes: [
+                    { title: "Arc Measure", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["Minor arc = central angle.", "Major arc = 360° - minor arc.", "Semicircle = 180°."] },
+                    { title: "Chords & Diameter", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["Diameter is the longest chord.", "Equal central angles ⇒ equal arcs.", "Equal arcs ⇒ equal chords."] },
+                    { title: "Remember!", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["Degenerate arc: 0°.", "Minor + major = 360°.", "Chord ≤ 2R always."] }
                 ],
                 expressions: [
                     "An angle whose vertex is at the centre of a circle is called a central angle.",
@@ -1445,10 +1556,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 15: Arc Length, Area of a Sector and Area of an Annulus.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "arc length", phonetic: "/ɑːk leŋθ/", vi: "độ dài cung tròn • l = (n/180)πR", example: "Calculate the arc length l of an n° arc: l = (n/180) · πR." },
-                    { en: "sector", phonetic: "/ˈsek.tər/", vi: "hình quạt tròn", example: "A circular sector is bounded by an arc and two radii." },
-                    { en: "sector area", phonetic: "/ˈsek.tər ˈeə.ri.ə/", vi: "diện tích hình quạt tròn • S = (n/360)πR²", example: "S = (n/360) · πR² = (l · R) / 2." },
-                    { en: "annulus", phonetic: "/ˈæn.jʊ.ləs/", vi: "hình vành khuyên • S = π(R² - r²)", example: "An annulus lies between two concentric circles of radii R > r." }
+                    { en: "arc length", phonetic: "/ɑːk leŋθ/", vi: "độ dài cung tròn • l = (n/180)πR", symbol: "l = (n/180)πR", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "Calculate the arc length l of an n° arc: l = (n/180) · πR." },
+                    { en: "sector", phonetic: "/ˈsek.tər/", vi: "hình quạt tròn", symbol: "S = (n/360)πR²", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "A circular sector is bounded by an arc and two radii." },
+                    { en: "sector area", phonetic: "/ˈsek.tər ˈeə.ri.ə/", vi: "diện tích hình quạt tròn • S = (l·R)/2", symbol: "(l·R)/2", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "S = (n/360) · πR² = (l · R) / 2." },
+                    { en: "annulus", phonetic: "/ˈæn.jʊ.ləs/", vi: "hình vành khuyên • S = π(R² - r²)", symbol: "π(R²-r²)", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "An annulus lies between two concentric circles of radii R > r." }
+                ],
+                vocabNotes: [
+                    { title: "Arc Length", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["l = (n / 180) · πR.", "Also l = (n / 360) · 2πR.", "n in degrees."] },
+                    { title: "Sector Area", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["S = (n / 360) · πR².", "Also S = (l · R) / 2.", "Bounded by 2 radii & arc."] },
+                    { title: "Annulus Area", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["S = π(R² - r²).", "Requires R > r.", "Concentric circles."] }
                 ],
                 expressions: [
                     "Calculate the arc length l of an n° arc: l = (n / 180) · πR.",
@@ -1478,10 +1594,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 16: Relative Positions of a Line and a Circle.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "secant", phonetic: "/ˈsiː.kənt/", vi: "cát tuyến (cắt nhau)", example: "A secant intersects the circle at 2 distinct points (d < R)." },
-                    { en: "tangent", phonetic: "/ˈtæn.dʒənt/", vi: "tiếp tuyến (tiếp xúc)", example: "A tangent touches the circle at 1 point (d = R)." },
-                    { en: "point of tangency", phonetic: "/pɔɪnt əv ˈtæn.dʒən.si/", vi: "tiếp điểm", example: "Radius at point of tangency is perpendicular to the tangent." },
-                    { en: "external line", phonetic: "/ɪkˈstɜː.nəl laɪn/", vi: "đường thẳng không giao đường tròn", example: "An external line has no common point with the circle (d > R)." }
+                    { en: "secant", phonetic: "/ˈsiː.kənt/", vi: "cát tuyến (cắt nhau)", symbol: "d < R", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "A secant intersects the circle at 2 distinct points (d < R)." },
+                    { en: "tangent", phonetic: "/ˈtæn.dʒənt/", vi: "tiếp tuyến (tiếp xúc)", symbol: "d = R", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "A tangent touches the circle at 1 point (d = R)." },
+                    { en: "point of tangency", phonetic: "/pɔɪnt əv ˈtæn.dʒən.si/", vi: "tiếp điểm", symbol: "OA ⊥ d", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Radius at point of tangency is perpendicular to the tangent." },
+                    { en: "external line", phonetic: "/ɪkˈstɜː.nəl laɪn/", vi: "đường thẳng không giao đường tròn", symbol: "d > R", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "An external line has no common point with the circle (d > R)." }
+                ],
+                vocabNotes: [
+                    { title: "Intersecting (d < R)", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["2 common points.", "Secant line.", "d < R."] },
+                    { title: "Tangent (d = R)", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["1 common point.", "Radius ⊥ tangent.", "MA = MB from external M."] },
+                    { title: "External (d > R)", color: "bg-yellow-50/90 border-yellow-300 text-slate-900", points: ["0 common points.", "No intersection.", "d > R."] }
                 ],
                 expressions: [
                     "Intersecting (Secant): d < R (2 common points).",
@@ -1511,10 +1632,15 @@
                 model3dDesc: "Mô hình 3D tương tác Lesson 17: Relative Positions of Two Circles.",
                 videoUrl: "",
                 flashcards: [
-                    { en: "line of centres", phonetic: "/laɪn əv ˈsen.təz/", vi: "đường nối tâm • OO'", example: "The line of centres OO' is the axis of symmetry of two circles." },
-                    { en: "distance between centres", phonetic: "/ˈdɪs.təns bɪˈtwiːn ˈsen.təz/", vi: "đoạn nối tâm • d = OO'", example: "Compare d with R + r and |R - r|." },
-                    { en: "externally tangent circles", phonetic: "/ɪkˈstɜː.nə.li ˈtæn.dʒənt ˈsɜː.kəlz/", vi: "tiếp xúc ngoài • d = R + r", example: "Two circles are externally tangent when d = R + r." },
-                    { en: "internally tangent circles", phonetic: "/ɪnˈtɜː.nə.li ˈtæn.dʒənt ˈsɜː.kəlz/", vi: "tiếp xúc trong • d = R - r", example: "Two circles are internally tangent when d = R - r (R > r)." }
+                    { en: "line of centres", phonetic: "/laɪn əv ˈsen.təz/", vi: "đường nối tâm • OO'", symbol: "OO'", badge: "bg-rose-500", rowBg: "bg-rose-50/70 border-rose-200", example: "The line of centres OO' is the axis of symmetry of two circles." },
+                    { en: "distance between centres", phonetic: "/ˈdɪs.təns bɪˈtwiːn ˈsen.təz/", vi: "đoạn nối tâm • d = OO'", symbol: "d = OO'", badge: "bg-lime-600", rowBg: "bg-lime-50/70 border-lime-200", example: "Compare d with R + r and |R - r|." },
+                    { en: "externally tangent circles", phonetic: "/ɪkˈstɜː.nə.li ˈtæn.dʒənt ˈsɜː.kəlz/", vi: "tiếp xúc ngoài • d = R + r", symbol: "d = R+r", badge: "bg-sky-500", rowBg: "bg-sky-50/70 border-sky-200", example: "Two circles are externally tangent when d = R + r." },
+                    { en: "internally tangent circles", phonetic: "/ɪnˈtɜː.nə.li ˈtæn.dʒənt ˈsɜː.kəlz/", vi: "tiếp xúc trong • d = R - r", symbol: "d = R-r", badge: "bg-amber-500", rowBg: "bg-amber-50/70 border-amber-200", example: "Two circles are internally tangent when d = R - r (R > r)." }
+                ],
+                vocabNotes: [
+                    { title: "Intersecting", color: "bg-pink-50/80 border-pink-200 text-pink-900", points: ["2 common points.", "R - r < d < R + r.", "Symmetric across OO'."] },
+                    { title: "Tangent Circles", color: "bg-lime-50/80 border-lime-300 text-lime-900", points: ["External: d = R + r.", "Internal: d = R - r (R > r).", "1 common point."] },
+                    { title: "Non-Intersecting", color: "bg-purple-50/80 border-purple-200 text-purple-900", points: ["Apart: d > R + r.", "Inside/concentric: d < R - r.", "0 common points."] }
                 ],
                 expressions: [
                     "Two circles intersect when R - r < d < R + r (2 common points).",
@@ -1633,11 +1759,13 @@
 
             // Tab 2: Flashcard & Bảng từ vựng & Mẫu câu
             updateFlashcardUI();
-            renderVocabTable();
-            renderExpressions();
+            renderVocabularyAndExpressions();
+            // Tab 3: Sơ đồ tư duy (đồng bộ giao diện VI & EN theo web_3.odt cho tất cả Lesson)
+            const centerTitleText = `${currentLesson.code.toUpperCase()}: ${currentLesson.enTitle.toUpperCase()}`;
+            document.getElementById("mindmap-center-title").textContent = centerTitleText;
+            document.getElementById("mindmap-vi-center").textContent = `${currentLesson.code.toUpperCase()}: ${currentLesson.viTitle.toUpperCase()}`;
+            document.getElementById("mindmap-summary-title").textContent = `${currentLesson.code} — Bilingual Knowledge Map`;
 
-            // Tab 3: Sơ đồ tư duy
-            document.getElementById("mindmap-center-title").textContent = `${currentLesson.code}: ${currentLesson.enTitle}`;
             const inlineQrBtn = document.getElementById("mindmap-inline-qr-btn");
             if (currentLesson.id === 1) {
                 inlineQrBtn.classList.remove("hidden");
@@ -1749,13 +1877,6 @@
             inner.classList.toggle("rotate-y-180", isCardFlipped);
         }
 
-        function nextFlashcard() {
-            const cards = currentLesson.flashcards || [];
-            if (cards.length === 0) return;
-            currentFlashcardIndex = (currentFlashcardIndex + 1) % cards.length;
-            updateFlashcardUI();
-        }
-
         function prevFlashcard() {
             const cards = currentLesson.flashcards || [];
             if (cards.length === 0) return;
@@ -1763,60 +1884,191 @@
             updateFlashcardUI();
         }
 
-        function speakText(text) {
-            if (!("speechSynthesis" in window)) {
-                showToast("Trình duyệt chưa hỗ trợ phát âm tự động.");
-                return;
-            }
-            window.speechSynthesis.cancel();
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = "en-US";
-            utterance.rate = 0.9;
-            window.speechSynthesis.speak(utterance);
+        function nextFlashcard() {
+            const cards = currentLesson.flashcards || [];
+            if (cards.length === 0) return;
+            currentFlashcardIndex = (currentFlashcardIndex + 1) % cards.length;
+            updateFlashcardUI();
         }
 
         function speakTerm() {
-            speakText(currentLesson.flashcards[currentFlashcardIndex].en);
+            const cards = currentLesson.flashcards || [];
+            if (cards.length === 0 || !("speechSynthesis" in window)) return;
+            const utterance = new SpeechSynthesisUtterance(cards[currentFlashcardIndex].en);
+            utterance.lang = "en-US";
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
         }
 
-        function renderVocabTable() {
-            document.getElementById("vocab-sheet-title").textContent = `MATH VOCABULARY – ${currentLesson.code.toUpperCase()}: ${currentLesson.viTitle}`;
+        function speakSpecificTerm(term) {
+            if (!term || !("speechSynthesis" in window)) return;
+            const utterance = new SpeechSynthesisUtterance(term);
+            utterance.lang = "en-US";
+            window.speechSynthesis.cancel();
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function renderVocabularyAndExpressions() {
+            const cards = currentLesson.flashcards || [];
+            const notes = currentLesson.vocabNotes || [];
+            const titleEl = document.getElementById("vocab-sheet-title");
+            const posterCardsEl = document.getElementById("vocab-poster-cards");
+            const posterNotesEl = document.getElementById("vocab-poster-notes");
             const tbody = document.getElementById("vocab-table-body");
-            const badges = ["bg-rose-500", "bg-lime-600", "bg-sky-500", "bg-amber-500", "bg-teal-600", "bg-purple-600"];
-            tbody.innerHTML = currentLesson.flashcards.map((item, idx) => `
-                <tr class="hover:bg-blue-50/70 transition-colors">
-                    <td class="py-2.5 px-4 text-center">
-                        <span class="inline-flex w-6 h-6 rounded-full ${badges[idx % badges.length]} text-white font-extrabold text-xs items-center justify-center">
-                            ${idx + 1}
-                        </span>
-                    </td>
-                    <td class="py-2.5 px-4 font-extrabold text-slate-900">${item.en}</td>
-                    <td class="py-2.5 px-4 font-mono text-xs text-indigo-800">${item.phonetic}</td>
-                    <td class="py-2.5 px-4 text-slate-700 font-medium">${item.vi}</td>
-                    <td class="py-2.5 px-4 text-center">
-                        <button onclick="speakText('${item.en.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-full bg-white hover:bg-blue-900 hover:text-white text-blue-800 border border-slate-200 inline-flex items-center justify-center transition-colors" title="Nghe phát âm">
-                            <i class="fa-solid fa-volume-high text-xs"></i>
-                        </button>
-                    </td>
-                </tr>
-            `).join("");
+            const exprList = document.getElementById("lesson-expressions-list");
+
+            if (titleEl) {
+                titleEl.textContent = `MATH VOCABULARY – ${currentLesson.code.toUpperCase()}: ${currentLesson.enTitle}`;
+            }
+
+            if (posterCardsEl) {
+                posterCardsEl.innerHTML = cards.map((card, index) => {
+                    const safeEn = String(card.en || "").replace(/'/g, "\\'");
+                    const badge = card.badge || "bg-blue-700";
+                    const rowBg = card.rowBg || "bg-slate-50 border-slate-200";
+                    const symbol = card.symbol || "";
+                    return `
+                        <div onclick="currentFlashcardIndex = ${index}; updateFlashcardUI();" class="cursor-pointer rounded-2xl border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all hover:shadow-sm ${rowBg}">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <span class="w-7 h-7 rounded-full ${badge} text-white font-extrabold text-xs flex items-center justify-center shrink-0">${index + 1}</span>
+                                <div class="min-w-0">
+                                    <div class="font-extrabold text-slate-900 text-sm truncate">${card.en}</div>
+                                    <div class="text-[11px] font-mono text-slate-500 truncate">${card.phonetic || ""}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                                <span class="text-xs sm:text-sm font-semibold text-blue-950">${card.vi}</span>
+                                ${symbol ? `<span class="px-2.5 py-1 rounded-lg bg-white/90 border border-slate-200 font-mono font-bold text-xs text-slate-800">${symbol}</span>` : ""}
+                                <button type="button" onclick="event.stopPropagation(); speakSpecificTerm('${safeEn}');" class="w-8 h-8 rounded-lg bg-white hover:bg-teal-600 text-teal-700 hover:text-white border border-slate-200 transition-colors inline-flex items-center justify-center" title="Nghe phát âm">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            }
+
+            if (posterNotesEl) {
+                posterNotesEl.innerHTML = notes.map(note => `
+                    <div class="p-4 rounded-2xl border ${note.color || "bg-slate-50 border-slate-200 text-slate-900"}">
+                        <div class="font-extrabold text-sm mb-2">${note.title}</div>
+                        <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed list-disc pl-4">
+                            ${(note.points || []).map(pt => `<li>${pt}</li>`).join("")}
+                        </ul>
+                    </div>
+                `).join("");
+            }
+
+            if (tbody) {
+                if (cards.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Chưa có dữ liệu từ vựng cho bài học này.</td></tr>`;
+                } else {
+                    tbody.innerHTML = cards.map((card, index) => {
+                        const safeEn = String(card.en || "").replace(/'/g, "\\'");
+                        return `
+                            <tr onclick="currentFlashcardIndex = ${index}; updateFlashcardUI();" class="hover:bg-teal-50/60 transition-colors cursor-pointer">
+                                <td class="py-3 px-4 text-center font-bold text-slate-500">${index + 1}</td>
+                                <td class="py-3 px-4 font-bold text-blue-900">${card.en}</td>
+                                <td class="py-3 px-4 font-mono text-xs text-slate-500">${card.phonetic || "-"}</td>
+                                <td class="py-3 px-4 text-slate-800">${card.vi}</td>
+                                <td class="py-3 px-4 text-center">
+                                    <button type="button" onclick="event.stopPropagation(); speakSpecificTerm('${safeEn}');" class="w-8 h-8 rounded-lg bg-teal-50 hover:bg-teal-600 text-teal-700 hover:text-white transition-colors inline-flex items-center justify-center" title="Nghe phát âm">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        `;
+                    }).join("");
+                }
+            }
+
+            if (exprList) {
+                const expressions = currentLesson.expressions || [];
+                if (expressions.length === 0) {
+                    exprList.innerHTML = `<p class="text-sm text-slate-400 col-span-2">Chưa có mẫu câu cho bài học này.</p>`;
+                } else {
+                    exprList.innerHTML = expressions.map(expr => `
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 flex items-start gap-3">
+                            <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-quote-left text-[10px]"></i>
+                            </span>
+                            <span class="leading-relaxed">${expr}</span>
+                        </div>
+                    `).join("");
+                }
+            }
         }
 
-        function renderExpressions() {
-            const list = document.getElementById("lesson-expressions-list");
-            list.innerHTML = currentLesson.expressions.map((exp, idx) => `
-                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
-                    <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-                    <p class="text-xs sm:text-sm text-slate-800 font-medium">${exp}</p>
+        // 6. Mindmap Zoom & Render đồng bộ theo web_3.odt cho tất cả Lesson
+        function renderMindmapBranches() {
+            const branches = currentLesson.mindmap || [];
+            const b0 = branches[0] || { title: "1. Core Concept", content: "" };
+            const b1 = branches[1] || { title: "2. Key Properties", content: "" };
+            const b2 = branches[2] || { title: "3. Applications", content: "" };
+
+            // Nhánh trên (Tiếng Việt & Tiếng Anh)
+            document.getElementById("mindmap-vi-top-title").textContent = b0.title.toUpperCase();
+            document.getElementById("mindmap-en-top-title").textContent = b0.title.toUpperCase();
+
+            const viTopCards = [
+                { label: "Khái niệm / Dạng", text: b0.content },
+                { label: "Liên hệ trực quan", text: b1.content },
+                { label: "Vận dụng / Lưu ý", text: b2.content }
+            ];
+            document.getElementById("mindmap-vi-top-cards").innerHTML = viTopCards.map(c => `
+                <div class="bg-white rounded-xl p-3 border border-orange-200">
+                    <span class="font-extrabold text-orange-700 block mb-1">${c.label}:</span>
+                    <span class="text-slate-700 text-xs leading-relaxed block">${c.text}</span>
                 </div>
             `).join("");
-        }
 
-        // 6. Mindmap Zoom
-        function renderMindmapBranches() {
+            const enTopCards = [
+                { label: "Definition & Form", text: b0.content },
+                { label: "Geometric / Algebraic Link", text: b1.content },
+                { label: "Key Takeaway", text: b2.content }
+            ];
+            document.getElementById("mindmap-en-top-cards").innerHTML = enTopCards.map(c => `
+                <div class="bg-white rounded-xl p-3 border border-amber-200">
+                    <span class="font-extrabold text-amber-800 block mb-1">${c.label}:</span>
+                    <span class="text-slate-700 text-xs leading-relaxed block">${c.text}</span>
+                </div>
+            `).join("");
+
+            // 2 nhánh dưới (Tiếng Việt)
+            document.getElementById("mindmap-vi-bottom-branches").innerHTML = `
+                <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 space-y-2.5">
+                    <div class="inline-block px-3.5 py-1 rounded-xl bg-sky-600 text-white font-extrabold text-xs uppercase">${b1.title}</div>
+                    <div class="bg-white p-3 rounded-xl border border-sky-200 text-xs sm:text-sm text-slate-800 leading-relaxed">${b1.content}</div>
+                    <div class="bg-white p-3 rounded-xl border border-sky-200 text-xs text-slate-600"><strong>Mẫu câu gợi ý:</strong> ${currentLesson.expressions[0] || ""}</div>
+                </div>
+                <div class="bg-lime-50 border-2 border-lime-400 rounded-2xl p-4 space-y-2.5">
+                    <div class="inline-block px-3.5 py-1 rounded-xl bg-lime-600 text-white font-extrabold text-xs uppercase">${b2.title}</div>
+                    <div class="bg-white p-3 rounded-xl border border-lime-200 text-xs sm:text-sm text-slate-800 leading-relaxed">${b2.content}</div>
+                    <div class="bg-white p-3 rounded-xl border border-lime-200 text-xs text-slate-600"><strong>Mức 3 (Vận dụng):</strong> ${currentLesson.tasks.level3}</div>
+                </div>
+            `;
+
+            // 2 nhánh dưới (Tiếng Anh)
+            document.getElementById("mindmap-en-bottom-branches").innerHTML = `
+                <div class="bg-blue-50 border-2 border-blue-300 rounded-2xl p-4 space-y-2.5">
+                    <div class="inline-block px-3.5 py-1 rounded-xl bg-blue-700 text-white font-extrabold text-xs uppercase">Key Expressions</div>
+                    <div class="bg-white p-3 rounded-xl border border-blue-200 text-xs sm:text-sm text-slate-800 space-y-1.5">
+                        ${currentLesson.expressions.slice(0, 3).map(e => `<div>• ${e}</div>`).join("")}
+                    </div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-4 space-y-2.5">
+                    <div class="inline-block px-3.5 py-1 rounded-xl bg-emerald-700 text-white font-extrabold text-xs uppercase">Differentiated Check</div>
+                    <div class="bg-white p-3 rounded-xl border border-emerald-200 text-xs text-slate-800 space-y-1.5">
+                        <div><strong>Foundation:</strong> ${currentLesson.tasks.level1}</div>
+                        <div><strong>Core:</strong> ${currentLesson.tasks.level2}</div>
+                    </div>
+                </div>
+            `;
+
+            // Sơ đồ tóm tắt 3 nhánh
             const container = document.getElementById("mindmap-branches");
             const colors = ["border-blue-200 bg-blue-50/60", "border-teal-200 bg-teal-50/60", "border-indigo-200 bg-indigo-50/60"];
-            container.innerHTML = currentLesson.mindmap.map((branch, idx) => `
+            container.innerHTML = branches.map((branch, idx) => `
                 <div class="p-4 rounded-xl border ${colors[idx % 3]}">
                     <h5 class="font-extrabold text-slate-900 text-xs sm:text-sm mb-1.5">${branch.title}</h5>
                     <p class="text-xs text-slate-600 leading-relaxed">${branch.content}</p>
